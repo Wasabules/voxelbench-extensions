@@ -1,0 +1,9 @@
+name: VoxelBench-Chunky
+version: '${version}'
+main: fr.wasabii.voxelbench.extensions.chunky.VoxelBenchChunky
+api-version: '1.17'
+folia-supported: true
+description: VoxelBench benchmark test for Chunky's world pre-generation throughput.
+author: Wasabules
+website: https://voxelbench.com
+depend: [VoxelBench, Chunky]

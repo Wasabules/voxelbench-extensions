@@ -1,0 +1,12 @@
+name: VoxelBench-WorldEdit
+version: '${version}'
+main: fr.wasabii.voxelbench.extensions.worldedit.VoxelBenchWorldEdit
+api-version: '1.17'
+# Neither WorldEdit nor FastAsyncWorldEdit runs on Folia.
+folia-supported: false
+description: VoxelBench benchmark tests for WorldEdit and FastAsyncWorldEdit edits - fill and paste.
+author: Wasabules
+website: https://voxelbench.com
+# FastAsyncWorldEdit declares "provides: [WorldEdit]": this dependency accepts either one.
+depend: [VoxelBench, WorldEdit]
+softdepend: [FastAsyncWorldEdit]

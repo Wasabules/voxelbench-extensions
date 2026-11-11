@@ -1,0 +1,9 @@
+name: VoxelBench-CoreProtect
+version: '${version}'
+main: fr.wasabii.voxelbench.extensions.coreprotect.VoxelBenchCoreProtect
+api-version: '1.17'
+folia-supported: true
+description: VoxelBench benchmark tests for CoreProtect's database - lookups, and logging on request.
+author: Wasabules
+website: https://voxelbench.com
+depend: [VoxelBench, CoreProtect]

@@ -1,0 +1,9 @@
+// The VoxelBench showcase extensions: one Bukkit plugin per integration,
+// each built on the public API (fr.wasabii:voxelbench-api).
+rootProject.name = 'voxelbench-extensions'
+
+include 'chunky'
+include 'vault'
+include 'worldedit'
+include 'coreprotect'
+include 'mythicmobs'

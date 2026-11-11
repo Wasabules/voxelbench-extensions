@@ -1,0 +1,72 @@
+# One release per extension: push a tag named <extension>-v<version>
+# (worldedit-v1.0.0). The version must be the one the module's build.gradle
+# declares; the release carries that module's jar and its SHA-256.
+name: Release
+
+on:
+  push:
+    tags: ['*-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the tag
+        id: tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^(chunky|vault|worldedit|coreprotect|mythicmobs)-v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::Tag '$TAG' is not <extension>-v<major.minor.patch> for a known extension."
+            exit 1
+          fi
+          module="${BASH_REMATCH[1]}"
+          version="${BASH_REMATCH[2]}"
+          declared=$(sed -n "s/^version = '\(.*\)'$/\1/p" "$module/build.gradle")
+          if [ "$declared" != "$version" ]; then
+            echo "::error::$module/build.gradle declares version '$declared', the tag says '$version'."
+            exit 1
+          fi
+          name=$(sed -n 's/^name: *//p' "$module/src/main/resources/plugin.yml")
+          {
+            echo "module=$module"
+            echo "version=$version"
+            echo "name=$name"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build and test the extension
+        env:
+          MODULE: ${{ steps.tag.outputs.module }}
+        run: ./gradlew ":$MODULE:build"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          MODULE: ${{ steps.tag.outputs.module }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          NAME: ${{ steps.tag.outputs.name }}
+        run: |
+          jar="$MODULE/build/libs/$NAME-$VERSION.jar"
+          test -f "$jar" || { echo "::error::$jar was not built."; exit 1; }
+          sha=$(sha256sum "$jar" | cut -d' ' -f1)
+          {
+            echo "**$NAME $VERSION**, a VoxelBench extension."
+            echo
+            echo "Put the jar in \`plugins/\`, next to VoxelBench and the plugin it measures, then restart."
+            echo "Requirements, tests and parameters: see the [README](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/README.md)."
+            echo
+            echo "SHA-256 of \`$NAME-$VERSION.jar\`: \`$sha\`"
+          } > notes.md
+          gh release create "$TAG" "$jar" --title "$NAME $VERSION" --notes-file notes.md --verify-tag

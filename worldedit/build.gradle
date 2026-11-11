@@ -1,0 +1,14 @@
+version = '1.0.0'
+
+repositories {
+    maven { url = 'https://maven.enginehub.org/repo/' }
+}
+
+dependencies {
+    // The WorldEdit 7 API, which FastAsyncWorldEdit implements too. 7.2.20:
+    // the last release on Java 17; the API has not changed since.
+    compileOnly('com.sk89q.worldedit:worldedit-bukkit:7.2.20') { transitive = false }
+    compileOnly('com.sk89q.worldedit:worldedit-core:7.2.20') { transitive = false }
+}
+
+shadowJar { archiveBaseName.set('VoxelBench-WorldEdit') }
