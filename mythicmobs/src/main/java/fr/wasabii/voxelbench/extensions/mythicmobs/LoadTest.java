@@ -116,10 +116,9 @@ final class LoadTest implements BenchmarkTest {
 
     /**
      * The test spawns creatures and builds a pen (API 1.4, VoxelBench 2.10.0):
-     * {@code /bench test} runs it in a dedicated bench world. No
-     * {@code @Override} as long as the extension compiles against API 1.3
-     * (2.9.0), which lacks this method: a 2.10.0 calls it, a 2.9.0 ignores it.
+     * {@code /bench test} runs it in a dedicated bench world.
      */
+    @Override
     public boolean writesToWorld() { return true; }
 
     /**

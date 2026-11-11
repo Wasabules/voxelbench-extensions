@@ -78,10 +78,9 @@ final class PasteTest implements BenchmarkTest {
     /**
      * The test writes blocks (API 1.4, VoxelBench 2.10.0): {@code /bench test} runs
      * it in a dedicated bench world, never in the players' world, even though the
-     * edit is undone at the end. No {@code @Override} as long as the extension
-     * compiles against API 1.3 (VoxelBench 2.9.0), which lacks this method: a
-     * VoxelBench 2.10.0 calls it, a 2.9.0 ignores it, so the same jar serves both.
+     * edit is undone at the end.
      */
+    @Override
     public boolean writesToWorld() { return true; }
 
     /**

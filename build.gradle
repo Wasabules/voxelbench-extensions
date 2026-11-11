@@ -9,7 +9,7 @@ plugins {
 ext {
     // The extension API, published with every VoxelBench release on
     // https://cdn.voxelbench.com/maven/ (the release version, without the "v").
-    voxelbenchApiVersion = '2.9.0'
+    voxelbenchApiVersion = '2.11.0'
 }
 
 subprojects {
