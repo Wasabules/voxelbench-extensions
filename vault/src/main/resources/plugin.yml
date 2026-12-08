@@ -1,6 +1,6 @@
 name: VoxelBench-Vault
 version: '${version}'
-main: fr.wasabii.voxelbench.extensions.vault.VoxelBenchVault
+main: com.voxelbench.extensions.vault.VoxelBenchVault
 api-version: '1.17'
 folia-supported: true
 description: VoxelBench benchmark tests for the economy and permission providers behind Vault.

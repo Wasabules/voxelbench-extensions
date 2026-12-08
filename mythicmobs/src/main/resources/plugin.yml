@@ -1,6 +1,6 @@
 name: VoxelBench-MythicMobs
 version: '${version}'
-main: fr.wasabii.voxelbench.extensions.mythicmobs.VoxelBenchMythicMobs
+main: com.voxelbench.extensions.mythicmobs.VoxelBenchMythicMobs
 api-version: '1.17'
 folia-supported: true
 description: VoxelBench benchmark test for the server load of MythicMobs creatures.

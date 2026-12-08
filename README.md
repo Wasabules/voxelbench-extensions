@@ -21,18 +21,28 @@ the load and add what is specific to each plugin.
 
 ## Requirements
 
-- VoxelBench 2.9.0 or later (extension API 1.3). VoxelBench-WorldEdit and
-  VoxelBench-MythicMobs need 2.10.0 or later (API 1.4): their tests build and
-  spawn, and 2.10.0 is the version that runs such tests in a benchmark world.
-  On an older VoxelBench they disable themselves.
+- VoxelBench 3.0.0 or later (extension API 2.x). On VoxelBench 2.x, use the
+  1.0.0 releases: see [Versions](#versions).
 - Java 17 or later
 - The plugin each extension measures
+
+## Versions
+
+| Extensions | VoxelBench | Extension API |
+|---|---|---|
+| 2.0.0 | 3.0.0 or later | 2.x, `com.voxelbench.api` |
+| 1.0.0 | 2.9.0 to 2.12.x (VoxelBench-WorldEdit and VoxelBench-MythicMobs: 2.10.0 or later) | 1.x, `fr.wasabii.voxelBench.api` |
+
+2.0.0 follows the extension API to its new package, `com.voxelbench.api`,
+which VoxelBench 3.0.0 introduced. The tests, their parameters and their
+results are unchanged. A 1.0.0 jar does not load on VoxelBench 3.0.0, and a
+2.0.0 jar does not load on VoxelBench 2.x: update both together.
 
 ## Install
 
 Download the jar from the
 [releases](https://github.com/Wasabules/voxelbench-extensions/releases): each
-extension has its own, tagged `<extension>-v<version>` (`worldedit-v1.0.0`).
+extension has its own, tagged `<extension>-v<version>` (`worldedit-v2.0.0`).
 Put it in `plugins/`, next to VoxelBench and the plugin it measures, and
 restart. The VoxelBench log lists the tests it loaded:
 
@@ -114,8 +124,12 @@ the later ones.
 Start from the [extension guide](https://voxelbench.com/docs/api/extension-api)
 and the [API reference](https://cdn.voxelbench.com/javadoc/voxelbench-api/index.html).
 The API is published on `https://cdn.voxelbench.com/maven/` as
+`com.voxelbench:voxelbench-api`, with the version of the VoxelBench release
+that carries it (`3.0.0` for API 2.0.0). Up to VoxelBench 2.12, it was
 `fr.wasabii:voxelbench-api`.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+The extensions are MIT, see [LICENSE](LICENSE). The extension API they compile
+against is MIT too; VoxelBench itself is under the PolyForm Shield License
+1.0.0.
