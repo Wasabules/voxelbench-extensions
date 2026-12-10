@@ -1,6 +1,6 @@
 name: VoxelBench-WorldEdit
 version: '${version}'
-main: fr.wasabii.voxelbench.extensions.worldedit.VoxelBenchWorldEdit
+main: com.voxelbench.extensions.worldedit.VoxelBenchWorldEdit
 api-version: '1.17'
 # Neither WorldEdit nor FastAsyncWorldEdit runs on Folia.
 folia-supported: false

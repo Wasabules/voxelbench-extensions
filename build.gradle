@@ -9,14 +9,15 @@ plugins {
 ext {
     // The extension API, published with every VoxelBench release on
     // https://cdn.voxelbench.com/maven/ (the release version, without the "v").
-    voxelbenchApiVersion = '2.11.0'
+    // VoxelBench 3.0.0 carries extension API 2.0.0, under com.voxelbench.
+    voxelbenchApiVersion = '3.0.0'
 }
 
 subprojects {
     apply plugin: 'java'
     apply plugin: 'com.gradleup.shadow'
 
-    group = 'fr.wasabii.voxelbench.extensions'
+    group = 'com.voxelbench.extensions'
 
     repositories {
         mavenCentral()
@@ -26,7 +27,7 @@ subprojects {
 
     dependencies {
         compileOnly 'org.spigotmc:spigot-api:1.17.1-R0.1-SNAPSHOT'
-        compileOnly "fr.wasabii:voxelbench-api:${rootProject.voxelbenchApiVersion}"
+        compileOnly "com.voxelbench:voxelbench-api:${rootProject.voxelbenchApiVersion}"
         // Spigot's annotations (@Contract, @NotNull): without them, javac warns on every class it reads.
         compileOnly 'org.jetbrains:annotations:24.1.0'
 

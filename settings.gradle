@@ -1,5 +1,5 @@
 // The VoxelBench showcase extensions: one Bukkit plugin per integration,
-// each built on the public API (fr.wasabii:voxelbench-api).
+// each built on the public API (com.voxelbench:voxelbench-api).
 rootProject.name = 'voxelbench-extensions'
 
 include 'chunky'
