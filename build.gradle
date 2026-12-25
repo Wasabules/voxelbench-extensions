@@ -9,8 +9,9 @@ plugins {
 ext {
     // The extension API, published with every VoxelBench release on
     // https://cdn.voxelbench.com/maven/ (the release version, without the "v").
-    // VoxelBench 3.0.0 carries extension API 2.0.0, under com.voxelbench.
-    voxelbenchApiVersion = '3.0.0'
+    // VoxelBench 3.3.0 carries extension API 2.1.0. Only classes loaded after a check of the
+    // version may name what 2.1 added, so that the jars still run on VoxelBench 3.0.0.
+    voxelbenchApiVersion = '3.3.0'
 }
 
 subprojects {

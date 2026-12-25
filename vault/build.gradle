@@ -1,11 +1,17 @@
-version = '2.0.0'
+version = '2.1.0'
 
 repositories {
     maven { url = 'https://jitpack.io' }
+    maven {
+        url = 'https://repo.codemc.io/repository/creatorfromhell/'
+        content { includeGroup 'net.milkbowl.vault' }
+    }
 }
 
 dependencies {
     compileOnly('com.github.MilkBowl:VaultAPI:1.7.1') { transitive = false }
+    // For net.milkbowl.vault2 only, which can delete an account. The server may not have it.
+    compileOnly('net.milkbowl.vault:VaultUnlockedAPI:2.20') { transitive = false }
 }
 
 shadowJar { archiveBaseName.set('VoxelBench-Vault') }
