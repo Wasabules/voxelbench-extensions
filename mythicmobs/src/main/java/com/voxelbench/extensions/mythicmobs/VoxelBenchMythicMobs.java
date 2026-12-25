@@ -6,7 +6,7 @@ import io.lumine.mythic.core.mobs.MobExecutor;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/** Registers {@code mythicmobs.load} with VoxelBench. */
+/** Registers {@code mythicmobs.load} with VoxelBench, and the creatures its simulated players can meet. */
 public final class VoxelBenchMythicMobs extends JavaPlugin {
 
     @Override
@@ -26,6 +26,8 @@ public final class VoxelBenchMythicMobs extends JavaPlugin {
         String[] suggested = executor == null ? new String[]{LoadTest.DEFAULT_MOB}
                 : executor.getMobNames().stream().sorted().limit(8).toArray(String[]::new);
         api.getTestRegistry().register(LoadTest.descriptor(getDescription().getVersion(), this::mobs, this::mythicVersion, suggested), this);
+        // Simulated players meet what extensions bring since VoxelBench 3.3.0. The class is not loaded before.
+        if (api.getApiVersionStructured().isAtLeast(2, 1)) MythicCreatures.register(api, this::mobs, this);
     }
 
     private MobExecutor mobs() {

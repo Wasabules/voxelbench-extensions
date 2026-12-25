@@ -16,13 +16,18 @@ They are also worked examples of the API: read the source to write your own.
 | **VoxelBench-CoreProtect** | `coreprotect.lookup`, `coreprotect.logging` | How long moderators wait on `/co inspect` and `/co lookup`, and how fast the log reaches the database (SQLite or MySQL). |
 | **VoxelBench-MythicMobs** | `mythicmobs.load` | The tick rate and the longest tick while N MythicMobs creatures of a given type are around, and the cost of one spawn. |
 
+Two of them also give the [simulated players](https://voxelbench.com/docs) of a
+campaign what these plugins make a real server carry: see
+[Simulated players](#simulated-players).
+
 VoxelBench already measures TPS and MSPT around every test; these tests create
 the load and add what is specific to each plugin.
 
 ## Requirements
 
-- VoxelBench 3.0.0 or later (extension API 2.x). On VoxelBench 2.x, use the
-  1.0.0 releases: see [Versions](#versions).
+- VoxelBench 3.0.0 or later (extension API 2.x), and 3.3.0 for what they bring
+  to simulated players. On VoxelBench 2.x, use the 1.0.0 releases: see
+  [Versions](#versions).
 - Java 17 or later
 - The plugin each extension measures
 
@@ -30,6 +35,7 @@ the load and add what is specific to each plugin.
 
 | Extensions | VoxelBench | Extension API |
 |---|---|---|
+| 2.1.0 (VoxelBench-MythicMobs and VoxelBench-Vault) | 3.0.0 or later; 3.3.0 for simulated players | 2.x, `com.voxelbench.api`; 2.1 for simulated players |
 | 2.0.0 | 3.0.0 or later | 2.x, `com.voxelbench.api` |
 | 1.0.0 | 2.9.0 to 2.12.x (VoxelBench-WorldEdit and VoxelBench-MythicMobs: 2.10.0 or later) | 1.x, `fr.wasabii.voxelBench.api` |
 
@@ -95,6 +101,54 @@ afterwards: mobs only run their AI near a player.
 want to pre-generate: it generates a new area far from spawn on each run, and
 the generated chunks stay on disk.
 
+## Simulated players
+
+A [player scenario](https://voxelbench.com/docs) of VoxelBench 3.3.0 or later can
+surround its simulated players with your MythicMobs creatures, and give them
+money:
+
+```yaml
+format: 1
+name: My shop, with its bosses
+
+layout: {kind: plots, spacing: 48}
+
+surroundings:
+  - extension: mythicmobs:SkeletonKing     # the mob's internal name, capitals included
+    count: {low: 1, medium: 3, high: 8}
+  - extension: mythicmobs:Shopkeeper
+    count: 1
+
+roles:
+  - name: Customers
+    prepare:
+      - {extension: vault:money, value: 1000}
+    steps:
+      - interact: {extension: mythicmobs:Shopkeeper}
+        expect: menu
+        name: talk to the shopkeeper
+      - close
+      - wait: 5s
+```
+
+- **`mythicmobs:<internal name>`** (VoxelBench-MythicMobs): creatures in a pen on
+  each player's plot, with the skills, equipment and AI you gave them. Changing a
+  mob's file changes what a scenario weighs: compare two results only when it
+  stayed the same. A mob that summons others, as the SkeletonKing that comes with
+  MythicMobs does, can weigh more and more as a step goes on. One that throws
+  players off their plot, or whose own conditions refuse the place, ends the
+  campaign with a sentence.
+- **`vault:money`** (VoxelBench-Vault): the player's balance is set to exactly
+  this amount, in whatever economy is behind Vault. When it leaves, what it still
+  has is withdrawn. **Its account is deleted only if the economy can do it**,
+  which takes [VaultUnlocked](https://github.com/TheNewEconomy/VaultUnlocked) and
+  an economy that supports it: Vault itself has no way to. Otherwise an empty
+  account stays, once per simulated player (they keep the same identities from one
+  campaign to the next), and the log says so.
+
+Nothing is left when a campaign fails or the server stops in the middle: VoxelBench
+takes back what was placed and given, at the next start if it could not before.
+
 ## What a run looks like
 
 One local Paper 26.1.2 server, the same machine and parameters, with
@@ -117,7 +171,9 @@ numbers will differ with the machine: run the tests on yours.
 The jars land in `<module>/build/libs/`. Each module compiles against the
 oldest version of its plugin's API that has what it needs (Chunky 1.3,
 WorldEdit 7.2, CoreProtect 22, MythicMobs 5.6), so it runs on that version and
-the later ones.
+the later ones. What only a later VoxelBench or VaultUnlocked has is kept in
+classes of its own, loaded after a check (`MythicCreatures`, `StartingMoney`,
+`UnlockedAccounts`).
 
 ## Writing your own
 
@@ -125,7 +181,7 @@ Start from the [extension guide](https://voxelbench.com/docs/api/extension-api)
 and the [API reference](https://cdn.voxelbench.com/javadoc/voxelbench-api/index.html).
 The API is published on `https://cdn.voxelbench.com/maven/` as
 `com.voxelbench:voxelbench-api`, with the version of the VoxelBench release
-that carries it (`3.0.0` for API 2.0.0). Up to VoxelBench 2.12, it was
+that carries it (`3.0.0` for API 2.0.0, `3.3.0` for API 2.1.0). Up to VoxelBench 2.12, it was
 `fr.wasabii:voxelbench-api`.
 
 ## License

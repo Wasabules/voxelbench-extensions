@@ -3,7 +3,7 @@ version: '${version}'
 main: com.voxelbench.extensions.mythicmobs.VoxelBenchMythicMobs
 api-version: '1.17'
 folia-supported: true
-description: VoxelBench benchmark test for the server load of MythicMobs creatures.
+description: VoxelBench benchmark test for the server load of MythicMobs creatures, and those creatures around simulated players.
 author: Wasabules
 website: https://voxelbench.com
 depend: [VoxelBench, MythicMobs]
